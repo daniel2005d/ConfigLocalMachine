@@ -26,6 +26,7 @@ grc \
 htop \
 xclip \
 jq \
+network-manager \
 net-tools \
 nmap \
 netexec \
