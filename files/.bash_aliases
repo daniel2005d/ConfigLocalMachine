@@ -48,6 +48,8 @@ if command -v grc &> /dev/null; then
     
     # Comandos coloreados de Red / Auditoría
     alias ifconfig='grc /usr/sbin/ifconfig'
+    alias iwconfig='grc /usr/sbin/iwconfig'
+    alias iw='grc /usr/sbin/iw'
     alias dh='grc dh'
     alias free='grc /usr/bin/free'
     alias df='grc df -h'
