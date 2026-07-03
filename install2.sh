@@ -42,7 +42,6 @@ html2text \
 dislocker \
 evil-winrm \
 freerdp3-x11 \
-remmina \
 smbclient \
 hydra \
 dnsx \
