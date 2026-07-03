@@ -111,7 +111,7 @@ distro_icon() {
         parrot)   icon="" ;; # Parrot OS
         unknown)  icon="" ;; # Desconocido
         *)        icon="" ;; # Linux Generic
-    fi
+    esac
     echo -n "$icon"
 }
 
@@ -148,25 +148,30 @@ set_prompt() {
 
     if [ -n "$VPN_INT" ] && ip addr show dev "$VPN_INT" | grep -q "inet "; then
         local VPN_IP=$(ip -o -4 addr show dev "$VPN_INT" | awk '{split($4,a,"/"); print a[1]}')
-        IP_INFO="${PURPLE}󰖂  ${VPN_IP}${RESET}"
+        IP_INFO="${PURPLE}󰖂 ${VPN_IP}${RESET}"
         
     elif [ -n "$WIFI_INT" ] && ip addr show dev "$WIFI_INT" | grep -q "inet "; then
         local WIFI_IP=$(ip -o -4 addr show dev "$WIFI_INT" | awk '{split($4,a,"/"); print a[1]}')
-        IP_INFO="${CYAN}󰖩  ${WIFI_IP}${RESET}"
+        IP_INFO="${CYAN}󰖩 ${WIFI_IP}${RESET}"
         
     elif [ -n "$ETH_INT" ] && ip addr show dev "$ETH_INT" | grep -q "inet "; then
         local ETH_IP=$(ip -o -4 addr show dev "$ETH_INT" | awk '{split($4,a,"/"); print a[1]}')
-        IP_INFO="${BLUE}󰌗  ${ETH_IP}${RESET}"
+        IP_INFO="${BLUE}󰌗 ${ETH_IP}${RESET}"
         
     else
-        IP_INFO="${RED}󰅛  Offline${RESET}"
+        IP_INFO="${RED}󰅛 Offline${RESET}"
     fi
 
-    # Extraer el icono de tu distribución actual
-    local MY_DISTRO_ICON=$(distro_icon)
+    # NUEVO: Detección de Entorno Virtual de Python (Virtualenv / Venv)
+    local PYTHON_VENV=""
+    if [ -n "$VIRTUAL_ENV" ]; then
+        # Extrae solo el nombre de la carpeta del entorno (ej: .venv o mi-entorno)
+        local VENV_NAME=$(basename "$VIRTUAL_ENV")
+        PYTHON_VENV="─(${YELLOW} ${VENV_NAME}${USER_COLOR})"
+    fi
 
     # Construcción final del prompt estructurado en dos líneas
-    PS1="\n${USER_COLOR}┌───(${YELLOW}${MY_DISTRO_ICON} ${USER_COLOR}\u${USER_COLOR})─(${IP_INFO}${USER_COLOR})─(${ORANGE}󰉋 \w ${USER_COLOR})\n└─${USER_COLOR}${USER_SYMBOL}${RESET} "
+    PS1="\n${USER_COLOR}┌───(${IP_INFO}${USER_COLOR})${PYTHON_VENV}─(${ORANGE}󰉋 \w ${USER_COLOR})\n└─${USER_COLOR}${USER_SYMBOL}${RESET} "
 }
 
 PROMPT_COMMAND=set_prompt
