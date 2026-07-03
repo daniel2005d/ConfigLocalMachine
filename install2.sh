@@ -16,7 +16,6 @@ vim \
 lsd \
 pipx \
 golang \
-code-oss \
 testssl.sh \
 git \
 tmux \
@@ -61,7 +60,8 @@ libpcap-dev \
 file \
 realmd \
 krb5-user \
-cherrytree
+cherrytree \
+obsidian
 
 ## Fonts
 
@@ -95,6 +95,11 @@ cp files/.bash_aliases ${HOME}/
 cp files/.vimrc ${HOME}/
 cp files/.tmux.conf ${HOME}/
 
+sudo cp files/.bashrc /root/
+sudo cp files/.bash_aliases /root/
+sudo cp files/.vimrc /root/
+sudo cp files/.tmux.conf /root/
+
 
 ## Wallpaper
 if [ ! -f "usr/share/backgrounds/wp8828961-offensive-security-wallpapers.png" ]; then
@@ -123,6 +128,7 @@ if [ ! -d "/usr/share/icons/custom-kali" ]; then
 fi
 
 ## Allow images to icons
+
 if ! grep -qF "QT_QPA_PLATFORMTHEME=gtk3 qterminal" "/etc/environment"; then
     echo "QT_QPA_PLATFORMTHEME=gtk3 qterminal" | sudo  tee -a "/etc/environment"
 else
@@ -130,10 +136,11 @@ else
 fi
 
 ## Panel Icons
+print_info "Copiando archivos de iconos" $blueColour
+
 sudo cp -v files/desktop/*.* /usr/share/applications/
 cp -v files/desktop/*.* ~/.local/share/applications
 
-sudo cp -v -r icons/*.svg ~/.local/share/icons/hackthebox/icons/
 
 unlock_opt
 unlock_sudo
