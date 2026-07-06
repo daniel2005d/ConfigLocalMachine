@@ -51,4 +51,3 @@ add_scripts(){
         sudo /usr/bin/cp $SCRIPTS_DIRECTORY/* /usr/share/bin/
     fi
 }
-

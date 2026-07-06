@@ -15,8 +15,10 @@ macchanger \
 vim \
 lsd \
 pipx \
+bloodhound \
 golang \
 testssl.sh \
+bloodhound-ce-python \
 git \
 tmux \
 curl \
