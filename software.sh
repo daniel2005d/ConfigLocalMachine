@@ -28,3 +28,5 @@ install_sublime
 
  curl https://sh.rustup.rs -sSf | sh
  cargo install rusthound-ce
+
+ go get github.com/ropnop/kerbrute

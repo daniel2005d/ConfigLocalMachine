@@ -19,6 +19,7 @@ bloodhound \
 golang \
 testssl.sh \
 bloodhound-ce-python \
+certipy-ad \
 git \
 tmux \
 curl \
