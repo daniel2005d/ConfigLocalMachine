@@ -4,6 +4,7 @@ FONTS_URL="https://github.com/ryanoasis/nerd-fonts/releases/download/v3.0.2/Hack
 LOCAL_FOLDER=$HOME/.local/share
 
 set_fonts(){
+    print_info "Instalando fuentes..." $blueColour
     if [ ! -f $LOCAL_FOLDER/fonts/HackNerdFontMono-Regular.ttf ];
     then
         if [ -d $LOCAL_FOLDER/fonts ];
