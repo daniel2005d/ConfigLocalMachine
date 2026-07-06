@@ -1,0 +1,30 @@
+/configver 2
+/panels [<1>]
+/panels/panel-1/length uint32 100
+/panels/panel-1/plugin-ids [<11>, <12>, <1>, <21>, <19>, <22>]
+/panels/panel-1/position 'p=6;x=0;y=0'
+/panels/panel-1/position-locked true
+/panels/panel-1/size uint32 34
+/plugins/plugin-1 'genmon'
+/plugins/plugin-1/command '/usr/share/bin/getip.sh'
+/plugins/plugin-1/enable-single-row true
+/plugins/plugin-1/font 'Cantarell 11'
+/plugins/plugin-1/text '(genmon)'
+/plugins/plugin-1/update-period 30000
+/plugins/plugin-1/use-label false
+/plugins/plugin-11 'tasklist'
+/plugins/plugin-11/grouping uint32 1
+/plugins/plugin-11/middle-click uint32 1
+/plugins/plugin-11/show-handle false
+/plugins/plugin-11/show-labels false
+/plugins/plugin-12 'separator'
+/plugins/plugin-12/expand true
+/plugins/plugin-12/style uint32 0
+/plugins/plugin-19 'clock'
+/plugins/plugin-19/digital-layout uint32 3
+/plugins/plugin-19/digital-time-font 'Cantarell 11'
+/plugins/plugin-19/digital-time-format '%_H:%M'
+/plugins/plugin-21 'separator'
+/plugins/plugin-22 'actions'
+/plugins/plugin-22/appearance uint32 0
+/plugins/plugin-22/items [<'+lock-screen'>, <'-switch-user'>, <'-separator'>, <'-suspend'>, <'-hibernate'>, <'-hybrid-sleep'>, <'-separator'>, <'-shutdown'>, <'-restart'>, <'-separator'>, <'+logout'>, <'-logout-dialog'>]

@@ -102,7 +102,7 @@ sudo cp files/.tmux.conf /root/
 
 
 ## Wallpaper
-if [ ! -f "usr/share/backgrounds/wp8828961-offensive-security-wallpapers.png" ]; then
+if [ ! -f "/usr/share/backgrounds/wp8828961-offensive-security-wallpapers.png" ]; then
     sudo cp -v files/wallpaper/*.png /usr/share/backgrounds/
 fi
 

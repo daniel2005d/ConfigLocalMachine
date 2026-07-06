@@ -5,6 +5,12 @@ LOCAL_FOLDER=$HOME/.local/share
 
 set_fonts(){
     print_info "Instalando fuentes..." $blueColour
+
+    if [ ! -d $LOCAL_FOLDER/fonts ];then
+        print_info "Creando directorio de fuentes $LOCAL_FOLDER/fonts/" $blueColour
+       mkdir $LOCAL_FOLDER/fonts/
+    fi
+
     if [ ! -f $LOCAL_FOLDER/fonts/HackNerdFontMono-Regular.ttf ];
     then
         if [ -d $LOCAL_FOLDER/fonts ];
