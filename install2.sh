@@ -21,6 +21,7 @@ testssl.sh \
 bloodhound-ce-python \
 certipy-ad \
 git \
+wireless-tools \
 tmux \
 curl \
 openssh-server \
