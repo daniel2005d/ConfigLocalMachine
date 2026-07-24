@@ -154,12 +154,16 @@ set_prompt() {
         local WIFI_IP=$(ip -o -4 addr show dev "$WIFI_INT" | awk '{split($4,a,"/"); print a[1]}')
         IP_INFO="${CYAN}󰖩 ${WIFI_IP}${RESET}"
         
-    elif [ -n "$ETH_INT" ] && ip addr show dev "$ETH_INT" | grep -q "inet "; then
-        local ETH_IP=$(ip -o -4 addr show dev "$ETH_INT" | awk '{split($4,a,"/"); print a[1]}')
-        IP_INFO="${BLUE}󰌗 ${ETH_IP}${RESET}"
-        
-    else
-        IP_INFO="${RED}󰅛 Offline${RESET}"
+   else
+        # 3. Búsqueda de la PRIMERA Ethernet con IP IPv4 válida activa (eth*, enp*, eno*, enx*, etc.)
+        # Excluye 'lo' (loopback), 'tun/ppp/wg' (VPNs) y 'wlan/wlp' (Wi-Fi)
+        local ETH_IP=$(ip -o -4 addr show | awk '{print $2, $4}' | grep -vE '^(lo|tun|ppp|wg|wlan|wlp)' | head -n 1 | awk '{split($2,a,"/"); print a[1]}')
+
+        if [ -n "$ETH_IP" ]; then
+            IP_INFO="${BLUE}󰌗 ${ETH_IP}${RESET}"
+        else
+            IP_INFO="${RED}󰅛 Offline${RESET}"
+        fi
     fi
 
     # NUEVO: Detección de Entorno Virtual de Python (Virtualenv / Venv)
@@ -170,8 +174,14 @@ set_prompt() {
         PYTHON_VENV="─(${YELLOW} ${VENV_NAME}${USER_COLOR})"
     fi
 
+
+    local CONDA_ENV=""
+    if [ -n "$CONDA_DEFAULT_ENV" ];then
+        CONDA_ENV="─(${YELLOW}󱇫 ${CONDA_DEFAULT_ENV}${USER_COLOR})"
+    fi
+
     # Construcción final del prompt estructurado en dos líneas
-    PS1="\n${USER_COLOR}┌───(${IP_INFO}${USER_COLOR})${PYTHON_VENV}─(${ORANGE}󰉋 \w ${USER_COLOR})\n└─${USER_COLOR}${USER_SYMBOL}${RESET} "
+    PS1="\n${USER_COLOR}┌───(${IP_INFO}${USER_COLOR})${PYTHON_VENV}${CONDA_ENV}─(${ORANGE}󰉋 \w ${USER_COLOR})\n└─${USER_COLOR}${USER_SYMBOL}${RESET} "
 }
 
 PROMPT_COMMAND=set_prompt
@@ -188,3 +198,4 @@ tmux() {
     fi
     /usr/bin/tmux new -s "$1"
 }
+
