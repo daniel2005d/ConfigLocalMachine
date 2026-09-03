@@ -186,16 +186,3 @@ set_prompt() {
 
 PROMPT_COMMAND=set_prompt
 
-
-# ==============================================================================
-# 7. WRAPPERS Y OVERRIDES DE COMANDOS
-# ==============================================================================
-# Obliga a asignar un nombre identificador a las sesiones nuevas de tmux
-tmux() {
-    if [[ -z "$1" ]]; then
-        echo -e "\n[!] Error: Asigna un nombre al panel. Uso: tmux <nombre_sesion>\n"
-        return 1
-    fi
-    /usr/bin/tmux new -s "$1"
-}
-
