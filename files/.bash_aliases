@@ -131,3 +131,41 @@ function help(){
     echo -e "\e[1;33m^a d${END}                : Desacoplar sesión de tmux."
     echo -e "\e[33mgetPorts <file>.nmap${END} : Extrae y copia puertos de nmap en una sola línea al portapapeles."
 }
+
+
+# ==============================================================================
+# 4. REGLAS DE SEGURIDAD Y WRAPPERS (NXC, Remociones)
+# ==============================================================================
+
+# Wrapper de NetExec (Ex-CrackMapExec) obligatorio con logueo activo
+function nxc() {
+    local tiene_log=false
+    local saltar_validacion=false
+    local args_limpios=()
+
+    for arg in "$@"; do
+        if [ "$arg" = "--nolog" ]; then
+            saltar_validacion=true
+        else
+            args_limpios+=("$arg")
+        fi
+    done
+
+    if [ "$saltar_validacion" = false ]; then
+        for arg in "${args_limpios[@]}"; do
+            if [ "$arg" = "--log" ] || [ "$arg" = "--help" ] || [ "$arg" = "-L" ] || [ "$arg" = "-h" ]; then
+                tiene_log=true
+                break
+            fi
+        done
+
+        if [ "$tiene_log" = false ]; then
+            echo -e "${RED}[-] Error: Es obligatorio incluir el parámetro --log <archivo> para guardar la auditoría.${END}"
+            echo -e "Uso correcto: nxc smb 10.10.10.100 \e[32m--log mi_log.txt\e[0m [otras_opciones]"
+            echo -e "O puedes saltar esta regla usando: nxc smb 10.10.10.100 ${YELLOW}--nolog${END}"
+            return 1
+        fi
+    fi
+
+    command nxc "${args_limpios[@]}"
+}
