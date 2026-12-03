@@ -169,3 +169,12 @@ function nxc() {
 
     command nxc "${args_limpios[@]}"
 }
+
+set_evidencia(){
+    PS1='\[\e[38;5;46m\]${CLIENT} \[\e[0m\]($?)\$ '
+}
+
+evidencia(){
+    CLIENT="$1"
+    PROMPT_COMMAND=set_evidencia
+}
